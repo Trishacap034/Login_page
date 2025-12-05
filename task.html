@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Daily Expense Tracker</title>
+  <style>
+    /* Page styling */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #74ebd5, #acb6e5);
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px;
+      color: #333;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #fff;
+      text-shadow: 1px 1px 2px #000;
+    }
+
+    p#date {
+      font-size: 16px;
+      margin-bottom: 20px;
+      color: #f0f0f0;
+    }
+
+    /* Input & buttons */
+    .input-group {
+      display: flex;
+      margin-bottom: 20px;
+    }
+
+    input[type="number"] {
+      padding: 10px 15px;
+      border-radius: 30px 0 0 30px;
+      border: none;
+      width: 220px;
+      font-size: 16px;
+      outline: none;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+      outline: none;
+    }
+
+    button.save {
+      background: #ff7e5f;
+      color: white;
+      border-radius: 0 30px 30px 0;
+    }
+
+    button.save:hover {
+      background: #feb47b;
+    }
+
+    button.reset {
+      background: #2c3e50;
+      color: white;
+      border-radius: 30px;
+      margin-left: 10px;
+    }
+
+    button.reset:hover {
+      background: #34495e;
+    }
+
+    /* Message display */
+    #output {
+      font-size: 18px;
+      margin-bottom: 20px;
+      padding: 10px 15px;
+      border-radius: 10px;
+      width: fit-content;
+      background-color: rgba(255, 255, 255, 0.8);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    #output.unusual {
+      background-color: #ffcccc;
+      color: #b30000;
+      font-weight: bold;
+    }
+
+    /* Card-style table */
+    table {
+      border-collapse: separate;
+      border-spacing: 0 10px;
+      width: 60%;
+    }
+
+    th, td {
+      padding: 12px 15px;
+      text-align: center;
+      border-radius: 12px;
+    }
+
+    th {
+      background-color: #6a11cb;
+      color: white;
+      font-size: 16px;
+    }
+
+    tr {
+      background-color: rgba(255,255,255,0.9);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    tr.unusual {
+      background-color: #ffb3b3;
+      font-weight: bold;
+    }
+
+    tr td:first-child {
+      font-weight: bold;
+    }
+
+    h3 {
+      margin-top: 40px;
+      color: #fff;
+      text-shadow: 1px 1px 2px #000;
+    }
+
+    @media(max-width: 700px) {
+      table { width: 90%; }
+      input[type="number"] { width: 150px; }
+    }
+  </style>
+</head>
+<body>
+    
+
+  <!-- Link your external JS file -->
+  <script src="task1.js"></script>
+  <h2>Daily Expense Tracker</h2>
+  <p id="date"></p>
+
+  <div class="input-group">
+    <input id="amount" type="number" placeholder="Enter today's spending">
+    <button class="save" onclick="save()">Save</button>
+    <button class="reset" onclick="resetData()">Reset All</button>
+  </div>
+
+  <p id="output"></p>
+
+  <h3>All Saved Expenses</h3>
+  <table id="expensesTable">
+    <thead>
+      <tr><th>Date</th><th>Amount</th></tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script src="script.js"></script>
+</body>
+</html>
